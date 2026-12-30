@@ -8,3 +8,7 @@ verify_jwt = false
 # Called from the frontend with the user's Supabase session. JWT must be
 # verified so anon callers can't reach the gateway.
 verify_jwt = true
+
+[functions.ai-chat]
+# The browser sends its CodeQuest access token as a Bearer token.
+verify_jwt = true

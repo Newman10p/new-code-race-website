@@ -1,6 +1,6 @@
-# Code Race Platform
+# CodeQuest Platform
 
-Supabase-backed platform for user accounts, schools, GitHub identities, competitions, points, and an AI gateway that fronts free LLM providers.
+Supabase-backed CodeQuest platform for user accounts, schools, GitHub identities, competitions, points, the CodeQuest AI workspace, and an AI gateway that fronts free LLM providers.
 
 ## Repository structure
 
@@ -10,6 +10,7 @@ Supabase-backed platform for user accounts, schools, GitHub identities, competit
 │   ├── migrations/          # version-controlled database schema
 │   ├── functions/automatic-updater/   # queued-record updater (moderates titles)
 │   ├── functions/moderate-content/    # auth-gated proxy to /v1/moderate
+│   ├── functions/ai-chat/             # server-side AI proxy (/models, streaming /chat)
 │   └── config.toml          # local Supabase CLI configuration
 ├── ai-gateway/              # 100% free FastAPI service that fronts LLM providers
 │   └── …                    # OpenRouter + Groq + Ollama with fallback
