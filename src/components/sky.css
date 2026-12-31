@@ -1,0 +1,62 @@
+.journey{isolation:isolate}
+.cq-sky {
+  position:fixed;inset:0 0 auto;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at 79% 37%,#073979 0%,#041637 30%,transparent 65%),
+             radial-gradient(ellipse at 0 88%,#071f46,transparent 55%),#01040c;
+}
+.cq-sky canvas{position:absolute;inset:0;width:100%;height:200%;will-change:transform}
+.cq-sky canvas:first-child{transform:translate3d(0,var(--far,0px),0)}
+.cq-sky canvas:last-child{transform:translate3d(0,var(--near,0px),0)}
+.journey .crystal{background:transparent}
+.journey .heroCopy{position:relative;transform:translate3d(0,var(--lift,0px),0)}
+.journey .planet-stage{transition:none}
+:root[data-theme=dark] .heroCopy:before{content:"";position:absolute;inset:-22% -6% -22% -20%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 42% 52%,#01081ccc,transparent 72%)}
+.journey .crystal:after{display:none}
+.journey .planet-space{position:absolute;pointer-events:none;z-index:-2}
+.journey .slice{color:white}
+.journey :is(.season-stop,.stage-control,.rank-row){will-change:translate}
+.journey .explore{padding-bottom:clamp(50px,8vh,96px)}
+.journey .explore + section{padding-top:clamp(42px,7vh,88px)}
+.journey .heroCopy p{text-shadow:none}
+.journey .reveal{opacity:1;transform:none;transition:none;will-change:auto}
+.journey .stage-control{opacity:calc(.18 + .82 * var(--entry,1))}
+.journey .season-stop{opacity:calc(.18 + .82 * var(--entry,1))}
+.journey .rank-row{transition-property:background-color}
+.journey .slice{scroll-margin-top:110px}
+.journey .slice img{pointer-events:none}
+.journey .slice:focus-visible{z-index:2}
+.journey .slice:focus-visible,.journey .leaf:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.journey .slice:focus-visible{scale:1}
+.cq-nav .home-actions{display:flex;align-items:center;justify-self:end;gap:14px}
+.cq-nav .sky-switch{border-radius:50%;color:inherit;background:transparent;border-color:#a0caff50;width:40px;height:40px}
+.cq-nav .sky-switch:hover{background:#82baff27}
+:root[data-theme=light] .cq-sky{
+  background:radial-gradient(ellipse at 15% 44%,#d9f4ffad,transparent 54%),linear-gradient(#52b2fc,#93dcff 52%,#e1f6ff);
+}
+:root[data-theme=light] .cq-nav.sky-nav{color:#04204a}
+:root[data-theme=light] .cq-nav.sky-nav.solid{background:#e6f6ffeb}
+:root[data-theme=light] .sky-nav :is(.signin,.sky-switch){background:#ffffff63;border-color:#1849864d}
+:root[data-theme=light] .journey{--text:#061e42;--text-2:#163459;--text-3:#27466a;--blue:#0451bd;--border:#3b6d9a52;color:var(--text)}
+:root[data-theme=light] .journey .crystal{color:#041d43}
+:root[data-theme=light] .heroCopy h1 span:last-child{background-image:linear-gradient(165deg,#096adf,#00389c)}
+:root[data-theme=light] .journey .heroCopy h1 span.decoding:first-child:after{color:#041d43}
+:root[data-theme=light] .heroCopy p,:root[data-theme=light] .hero-kicker{color:#103764}
+:root[data-theme=light] .hero-kicker i{background:#0451bd}
+:root[data-theme=light] .crystal .heroLinks a:first-child{background:#0754d5;color:white}
+:root[data-theme=light] .crystal .heroLinks a:last-child{background:#ffffffad;color:#062854;border-color:#1b568e60}
+:root[data-theme=light] .journey .motion,:root[data-theme=light] .journey .scrollcue{background:#ffffffb5;color:#082f68;border-radius:28px;border:1px solid #1b568e44}
+:root[data-theme=light] .journey .scrollcue{padding-inline:15px}
+:root[data-theme=light] .journey .scrollcue svg{color:inherit}
+:root[data-theme=light] .planet-space{background:radial-gradient(circle,#fff 26%,#c2efff88 56%,transparent 72%)}
+:root[data-theme=light] .planet{box-shadow:0 -3px 25px #fff,0 18px 70px #0356ae42}
+:root[data-theme=light] .planet-light{background:linear-gradient(160deg,#4fcfff20,#0677ff42);box-shadow:inset 0 12px 36px #bcfaffaa}
+:root[data-theme=light] .journey .final-quest{--blue:#70b7ff;--text:#fff;--text-2:#e6f3ff}
+:root[data-theme=light] .journey .slice{box-shadow:0 -10px 34px #143c7530}
+@media(max-width:1000px){.cq-nav .home-actions{gap:8px}}
+@media(max-width:480px){
+  .cq-nav.sky-nav>div{gap:10px}
+  .cq-nav .sky-switch{width:36px;height:36px}
+  .journey .planet-stage{--diameter:min(118vw,68svh);bottom:calc(var(--diameter)*-.18)}
+  .journey .crystal{padding-top:clamp(110px,15svh,166px)}
+}
+@media(max-width:360px){.cq-nav.sky-nav .signin{padding-inline:9px}.sky-nav .cq-logo{font-size:16px}}
